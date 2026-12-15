@@ -2,7 +2,7 @@
 
 UI/UX Designer & Game Developer.
 
-- **UI/UX (Figma):** Tazzut – Amazigh SeedPack mobile app, Zriba Alia heritage website, Oh-, ISET Béja
+- **UI/UX (Figma):** JardinBloom – Amazigh SeedPack mobile app, Zriba Alia heritage website, Oh-, ISET Béja
 - **Game (Unity / C#):** third-person exploration game — gameplay video on the site
 - **3D (Blender):** restaurant interior
 - **Graphic design:** Utopia Network identity & event posters, client menus (Frozen, Mamacita Grande), Douz festival banner, logo
