@@ -1,14 +1,14 @@
 :root {
-  --bg: #1a1030;
-  --bg-2: #241743;
-  --card: #2b1c50;
-  --line: rgba(255,200,240,.14);
-  --text: #fff3fb;
-  --muted: #c9b3e6;
-  --blue: #ff6fb5;
-  --blue-2: #ffa6d5;
-  --warm: #c7a2ff;
-  --warm-2: #9b6dff;
+  --bg: #fff0f8;
+  --bg-2: #ffe1f1;
+  --card: #ffffff;
+  --line: rgba(176,96,200,.22);
+  --text: #4b2370;
+  --muted: #8d68ad;
+  --blue: #ff5fa8;
+  --blue-2: #e0338f;
+  --warm: #9b5de5;
+  --warm-2: #c77dff;
   --radius: 18px;
   --max: 1180px;
   --head: "Space Grotesk", system-ui, sans-serif;
@@ -226,3 +226,55 @@ main > section { max-width: var(--max); margin: 0 auto; padding: 0 clamp(16px, 4
 .stats li:hover, .fig-card:hover { box-shadow: 0 10px 30px rgba(255,111,181,.18); }
 .foot::after { content: "made with \2661"; color: var(--blue-2); }
 body::after { content: ""; position: fixed; inset: auto auto -25vh -15vw; width: 60vw; height: 60vh; background: radial-gradient(closest-side, rgba(183,132,255,.2), transparent); pointer-events: none; z-index: -1; }
+/* ===== girly pink & purple pastel theme ===== */
+body { background: linear-gradient(180deg, #fff0f8 0%, #ffe6f4 45%, #f1e4ff 100%) fixed; }
+body::before { background: radial-gradient(closest-side, rgba(255,95,168,.22), transparent); }
+body::after { background: radial-gradient(closest-side, rgba(155,93,229,.22), transparent); }
+.nav { background: rgba(255,240,248,.82); border-bottom: 2px dotted rgba(255,95,168,.45); }
+.brand { color: #c2257f; }
+.brand-dot { background: linear-gradient(135deg, #ff5fa8, #9b5de5); box-shadow: 0 0 14px rgba(255,95,168,.7); }
+.nav-links a { color: #8d68ad; font-weight: 600; }
+.nav-links a:hover { color: #e0338f; }
+h1, h2, h3 { color: #5a2a82; }
+.grad, .grad-warm { background: linear-gradient(90deg, #ff5fa8, #9b5de5); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.eyebrow { color: #e0338f; }
+.eyebrow.warm { color: #9b5de5; }
+.btn { background: #fff; border: 2px solid #ffb3da; color: #8a2a8f; box-shadow: 0 6px 18px rgba(255,95,168,.15); }
+.btn:hover { background: #ffe1f1; transform: translateY(-3px) rotate(-1deg); }
+.btn.primary { background: linear-gradient(135deg, #ff5fa8, #9b5de5); color: #fff; border-color: transparent; box-shadow: 0 10px 26px rgba(255,95,168,.4); }
+.btn.primary:hover { background: linear-gradient(135deg, #ff7ab8, #b07cf0); }
+.stats li { background: #fff; border: 2px solid #ffc9e4; border-radius: 26px; box-shadow: 0 8px 22px rgba(255,95,168,.12); }
+.stats b { color: #e0338f; }
+.tools li { background: #fff; border: 1.5px solid #e2c9ff; color: #8d68ad; }
+.tag { color: #c2257f; background: #ffd6ec; }
+.tag.warm { color: #7b3fe4; background: #eadbff; }
+.facts li::before { background: #ff5fa8; border-radius: 50%; transform: none; }
+.game .facts li::before { background: #9b5de5; }
+.link { color: #e0338f; }
+.dark-band::before { background: linear-gradient(180deg, transparent, rgba(255,95,168,.08) 30%, rgba(155,93,229,.08) 70%, transparent); }
+.avatar { border: 5px solid #fff; box-shadow: 0 0 0 6px #ff9fd2, 0 0 0 14px rgba(155,93,229,.25), 0 24px 50px rgba(255,95,168,.35); }
+.phone { border-color: #ffb3da; box-shadow: 0 20px 40px rgba(155,93,229,.25); }
+.browser { background: #fff; border: 2px solid #ffc9e4; box-shadow: 0 20px 50px rgba(155,93,229,.2); }
+.browser-bar { background: #ffd6ec; }
+.browser-bar i { background: #ff5fa8; }
+.browser-bar i:nth-child(2) { background: #c77dff; }
+.browser-bar i:nth-child(3) { background: #fff; }
+.shot img, .strip img, .utopia-cover, .masonry figure { border: 2px solid #ffc9e4; box-shadow: 0 8px 22px rgba(155,93,229,.15); }
+.fig-card { background: #fff; border: 2px solid #ffc9e4; box-shadow: 0 8px 22px rgba(255,95,168,.12); }
+.fig-card:hover { border-color: #ff5fa8; }
+.fig-card b { color: #5a2a82; }
+.video { border: 3px solid #ffb3da; box-shadow: 0 20px 50px rgba(155,93,229,.25); }
+.chip { background: #fff; border: 1.5px solid #ffc9e4; color: #8d68ad; }
+.chip:hover { color: #e0338f; border-color: #ff5fa8; }
+.chip.active, .parts .chip.active { color: #fff; background: linear-gradient(135deg, #ff5fa8, #9b5de5); border-color: transparent; }
+.utopia-logo { filter: drop-shadow(0 0 30px rgba(255,95,168,.4)); }
+.foot { border-top: 2px dotted rgba(255,95,168,.45); }
+.lightbox { background: rgba(75,35,112,.88); }
+::selection { background: #ffb3da; color: #4b2370; }
+.brand::after { content: "\2661"; color: #ff5fa8; }
+.eyebrow::before { content: "\2726  "; color: #ff5fa8; }
+.hero h1::after { content: " \2661"; -webkit-text-fill-color: #ff5fa8; color: #ff5fa8; font-size: .5em; vertical-align: super; }
+/* floating sparkles */
+html::before { content: "\2726   \2661   \2727   \2661   \2726"; position: fixed; top: 90px; right: 4vw; font-size: 1.6rem; letter-spacing: .9em; color: rgba(255,95,168,.45); pointer-events: none; animation: floaty 4s ease-in-out infinite; z-index: 0; writing-mode: vertical-rl; }
+@keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+@media (prefers-reduced-motion: reduce) { html::before { animation: none; } }
