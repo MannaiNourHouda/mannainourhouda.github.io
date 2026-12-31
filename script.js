@@ -85,3 +85,104 @@ if ("IntersectionObserver" in window) {
   }, { rootMargin: "0px 0px -8% 0px" });
   els.forEach(el => { el.classList.add("reveal"); io.observe(el); });
 }
+
+// the character keeps typing while her head follows the cursor
+(() => {
+  const canvas = document.querySelector('canvas.gaze');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const images = [];
+  const load = (name, n) => Array.from({ length: n }, (_, i) => {
+    const img = new Image();
+    img.src = `assets/gaze/${name}${i}.webp?v=8`;
+    images.push(img);
+    return img;
+  });
+  const body = load('body', 24);
+  // real video frames only: nothing is stretched or bent
+  const head = { left: load('left', 31), right: load('right', 43), up: load('up', 37) };
+  // in the top right corner she tilts her head, using the video's own tilt
+  head.tiltR = head.right.slice(0, 13);
+  // frames where her eyes are open, the only ones she is allowed to rest on
+  const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+  const stops = {
+    left: [...range(0, 10), ...range(22, 30)],
+    right: [...range(0, 5), ...range(9, 13), ...range(28, 42)],
+    up: [...range(0, 12), ...range(15, 36)],
+    tiltR: [...range(0, 5), ...range(9, 12)]
+  };
+  const HEAD_X = 720;          // middle of her head
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let pointer = null;
+  if (!still) {
+    const move = e => { pointer = { x: e.clientX, y: e.clientY }; };
+    addEventListener('pointermove', move, { passive: true });
+    addEventListener('pointerdown', move, { passive: true });
+    document.documentElement.addEventListener('mouseleave', () => { pointer = null; });
+  }
+
+  let want = 'left', level = 0;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const aim = () => {
+    if (!pointer) { level = 0; return; }
+    const r = canvas.getBoundingClientRect();
+    const dx = pointer.x - (r.left + r.width * HEAD_X / canvas.width);
+    const dy = pointer.y - (r.top + r.height * 0.25);
+    // the margins keep her from flickering between two directions
+    const above = -dy > Math.abs(dx) * (want === 'up' ? 2 : 2.5);
+    // top corners: the cursor is well above her head but off to one side
+    const headY = r.top + r.height * 0.25;
+    const corner = !above && pointer.y < headY * (want.startsWith('tilt') ? 0.75 : 0.6) && Math.abs(dx) > 40;
+    const side = dx < 0 ? 'left' : 'right';
+    const dir = above ? 'up' : corner && dx > 0 ? 'tiltR' : side;
+    if (dir !== want) { want = dir; level = 0; }
+    const away = above ? -dy : Math.abs(dx);
+    const reach = above ? innerHeight * 0.3 : innerWidth * (corner && dx > 0 ? 0.15 : 0.3);
+    const amount = clamp((away - 30) / reach, 0, 1);
+    const raw = amount * (head[want].length - 1);
+    if (Math.abs(raw - level) > 0.7) {
+      level = stops[want].reduce((best, n) => Math.abs(n - raw) < Math.abs(best - raw) ? n : best);
+    }
+  };
+
+  let dir = 'left', pos = 0, speed = 0;
+  const step = dt => {
+    // another direction: aim past the centre so she glides through without stopping
+    const goal = dir === want ? level : -level;
+    const w = 16, d = pos - goal, k = speed + w * d, fade = Math.exp(-w * dt);
+    pos = goal + (d + k * dt) * fade;
+    speed = (speed - w * k * dt) * fade;
+    if (dir !== want && pos <= 0.4) {
+      dir = want;
+      pos = Math.abs(pos);
+      speed = Math.abs(speed);
+    }
+    pos = Math.min(head[dir].length - 1, Math.max(0, pos));
+  };
+
+  const render = now => {
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    // body and head are cut to complement each other, so they are added together
+    ctx.globalCompositeOperation = 'lighter';
+    const t = still ? 0 : Math.floor(now / 1000 * 12) % 46;
+    ctx.drawImage(body[t < 24 ? t : 46 - t], 0, 0);
+
+    const i = Math.round(pos);
+    ctx.drawImage(head[dir][i], 0, 0);
+  };
+
+  Promise.all(images.map(img => img.decode().catch(() => {}))).then(() => {
+    let last = performance.now();
+    const frame = now => {
+      const dt = Math.min(0.1, Math.max(0, (now - last) / 1000));
+      last = now;
+      aim();
+      step(dt);
+      render(now);
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  });
+})();
