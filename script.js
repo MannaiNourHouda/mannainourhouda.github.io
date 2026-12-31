@@ -94,7 +94,7 @@ if ("IntersectionObserver" in window) {
   const images = [];
   const load = (name, n) => Array.from({ length: n }, (_, i) => {
     const img = new Image();
-    img.src = `assets/gaze/${name}${i}.webp?v=8`;
+    img.src = `assets/gaze/${name}${i}.webp?v=9`;
     images.push(img);
     return img;
   });
