@@ -153,7 +153,7 @@ main > section { max-width: var(--max); margin: 0 auto; padding: 0 clamp(16px, 4
 
 /* game */
 .video { border-radius: 14px; overflow: hidden; border: 1px solid rgba(199,162,255,.25); box-shadow: 0 24px 70px rgba(155,109,255,.12); background: #000; }
-.video video { width: 100%; display: block; aspect-ratio: 1280/686; background: #000; }
+.video video { width: 100%; display: block; aspect-ratio: 2018/1080; background: #000; }
 .parts { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
 .parts .chip.active { background: var(--warm); border-color: var(--warm); color: #2a0d3d; }
 .strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }

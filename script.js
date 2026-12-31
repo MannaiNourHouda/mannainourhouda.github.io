@@ -31,21 +31,19 @@ const CONTACT = {
   });
 })();
 
-// Game video: plays the parts one after another
+// Game video: one continuous video, streamed in small pieces
 (function gameVideo() {
   const v = document.getElementById("gameVideo");
   if (!v) return;
-  const parts = v.dataset.parts.split(",");
-  const btns = document.querySelectorAll("#videoParts .chip");
-  let i = 0;
-  function go(n, play) {
-    i = n;
-    v.src = parts[i];
-    btns.forEach((b, k) => b.classList.toggle("active", k === i));
-    if (play) v.play().catch(() => {});
+  const src = v.dataset.src;
+  if (window.Hls && Hls.isSupported()) {
+    const hls = new Hls({ autoStartLoad: false });
+    hls.loadSource(src);
+    hls.attachMedia(v);
+    v.addEventListener("play", () => hls.startLoad(), { once: true });
+  } else {
+    v.src = src; // Safari plays it natively
   }
-  v.addEventListener("ended", () => { if (i < parts.length - 1) go(i + 1, true); });
-  btns.forEach(b => b.addEventListener("click", () => go(+b.dataset.i, true)));
 })();
 
 // Poster filters
